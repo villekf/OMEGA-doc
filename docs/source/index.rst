@@ -31,6 +31,7 @@ Contents
    openclcuda
    algorithms
    corrections
+   scatter
    customcoordinates
    highdim
    gate

@@ -51,13 +51,20 @@ See https://doi.org/10.1088/0031-9155/44/4/010 for details on variance reduction
 Scatter correction
 ------------------
 
-Scatter correction data cannot be created with OMEGA at the moment, but you can extract GATE scatter data from PET simulations (GATE 9.X or earlier). However, you can add your own scatter correction (estimate) data by inputting it into the ``options.ScatterC`` 
+For PET data, OMEGA can compute the scatter estimate itself with the single scatter simulation (SSS): see :doc:`scatter` for that. Otherwise you can extract GATE scatter data from PET simulations (GATE 9.X or earlier), or add your own scatter correction (estimate) data by inputting it into the ``options.ScatterC`` 
 variable. The same variance reduction (``options.scatter_variance_reduction``) and smoothing operations (``options.scatter_smoothing``) as with randoms can be applied to the scatter data as well. You can also normalize PET scatter data with 
 ``options.normalize_scatter`` if you use the normalization correction. In Python, you need to make sure that the data is Fortran-ordered!
+
+SPECT data can use triple-energy window based correction, assuming that both of the scatter windows are available.
+
+(CB)CT data needs user-input scatter data at the moment. Next version, however, will include interface with GGEMS for scatter estimation.
 
 By default, the scatter correction is either subtracted from the measurements (if precorrected) or added to the forward projection (if ordinary Poisson, i.e. ``options.corrections_during_reconstruction = true``). However, it is possible to have
 multiplicative scatter correction instead. In such a case, the scatter data is multiplied with the projector operators. To enable this, set ``options.subtract_scatter = false``. Variance reduction, normalization, and/or smoothing should 
 not be used in this case. Otherwise, the process is similar, i.e. add the data into ``options.ScatterC``.
+
+Everything above applies equally to a scatter estimate produced by OMEGA's own single scatter simulation, since that estimate is simply placed into ``options.ScatterC`` as well, with one exception: the estimate computed by OMEGA is already in measured units (the scatter efficiency is included), so
+``options.normalize_scatter`` is ignored for it. See :doc:`scatter` for how to compute it and for the parameters it takes.
 
 .. note::
 
@@ -137,7 +144,7 @@ For axial direction, by default the code tries to compute the optimal axial exte
 With 1/4 scale, this is essentially reduced to a 10% increase (transaxial) in voxel count. You can adjust this globally with ``options.eFOVLength`` or specifically with ``options.eFOVLengthTransaxial`` and ``options.eFOVLengthAxial``. 
 Note that if ``options.eFOVLengthAxial`` is manually set, it is ALWAYS used. With multi-resolution volumes, the mask image and regularization are only used for the main volume!
 
-See https://doi.org/10.1088/1361-6560/aa52b8 for details on the multi-resolution method. Note that the OMEGA implementation does not match the paper.
+See https://doi.org/10.1088/1361-6560/ae64a4 for details on the multi-resolution method.
 
 See https://dx.doi.org/10.1118/1.1776673 for another example of projection extrapolation.
 

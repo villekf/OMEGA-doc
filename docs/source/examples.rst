@@ -30,6 +30,10 @@ PET data
 Several PET examples are available. For GATE data, there are three examples for MATLAB/Octave and Python. ``PET_main_gateExample.m`` is a generic GATE example, ``PET_main_gateTOFExample.m`` is a TOF example, 
 while ``PET_main_gateExampleSimple.m`` is a simplified version such that the number of adjustable parameters has been greatly reduced. For Python there are ``gate_PET.py``, ``gate_PET_TOF.py``, and ``gate_PET_simpleExample.py``.
 
+For the built-in PET scatter correction, there are scatter-enabled variants of the two GATE examples: ``PET_main_gateExampleScatter.m`` and ``PET_main_gateTOFExampleScatter.m`` for MATLAB/Octave, and
+``gate_PET_scatter.py`` and ``gate_PET_TOF_scatter.py`` for Python. These are otherwise identical to the examples above, but additionally estimate the scatter with the single scatter simulation. See
+:doc:`scatter` for details.
+
 A more "generic" PET example, using Siemens Inveon PET data, is available in ``PET_main_genericExample.m`` and ``PET_main_genericExample.py``. These showcase the generic use case for a cylindrical PET system.
 
 For list-mode data, there is ``Inveon_PET_main_listmode_example``. Note that for list-mode data, there are no restrictions on the geometry of the scanner. The list-mode example contains two different ways for the list-mode
